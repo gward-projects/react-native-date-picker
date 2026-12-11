@@ -1,6 +1,6 @@
 # Journal des mises à jour de dépendances
 
-**Nature :** historique vivant des revues de versions · **Dernière mise à jour :** 8 novembre 2026.
+**Nature :** historique vivant des revues de versions · **Dernière mise à jour :** 11 décembre 2026.
 
 Ce fichier suit les mêmes règles que le journal des dépendances de gward-app, dont il reprend le
 format.
@@ -21,6 +21,35 @@ Chaque correctif annoncé comme un apport doit être rattaché à la version exa
 comparant les archives npm et les commits amont (voir la procédure de
 montée des dépendances de gward-app). Une simple montée
 sans différence à analyser ne nécessite pas d'entrée.
+
+## 11 décembre 2026 — React Native 0.89.0, Yarn 4.19.0 et types
+
+| Package | Départ | Arrivée |
+| ------- | ------ | ------- |
+| Yarn (`packageManager`) | 4.18.1 | 4.19.0 |
+| `react-native` (développement) | 0.88.1 | 0.89.0 |
+| `@types/react` (développement) | 19.3.0 | 19.3.3 |
+| `@types/node` (développement) | 24.19.2 | 24.19.5 |
+| `@types/estree` (développement) | 1.0.10 | 1.0.11 |
+
+- **React Native 0.89.0** (développement seulement) : gward-app reste en 0.88.2, version d'Expo SDK 58,
+  et compile le code natif du fork avec sa propre version ; la 0.89 ne sert ici qu'aux types, au lint
+  et aux tests, et `yarn check` passe avec elle. gward-app compile aussi les sources du fork
+  (`main`) avec React Native 0.88.2 : son `yarn typecheck` passe. Ruptures natives de la 0.89
+  ([notes de version](https://github.com/facebook/react-native/releases/tag/v0.89.0)) à revoir quand
+  gward-app passera au SDK 59 : nullabilité de `RCTBridgeModule.h` (surcharges Swift de
+  `constantsToExport`), en-têtes de `React-cxxreact` sous `USE_FRAMEWORKS`, codegen JNI pré-généré
+  compilé en `-Werror`, suppression de `react/renderer/graphics/conversions.h` et de `rncore.h`. Le code natif du fork n'utilise aucune de ces API (`ios/`, `android/`).
+- **`@types/estree` 1.0.11** ([DefinitelyTyped#75895](https://github.com/DefinitelyTyped/DefinitelyTyped/pull/75895)) :
+  `Program.sourceType` passe par l'interface extensible `SourceTypeMap`, même union
+  (`"script" | "module"`) ; `tools/eslint/sortImportsByFirstName.ts` ne le lit pas.
+- **`@types/node` 24.19.5** ([DefinitelyTyped#76226](https://github.com/DefinitelyTyped/DefinitelyTyped/pull/76226)) :
+  seul `SourceMapPayload` de `module.d.ts` change (`sources` admet `null`), non utilisé. 24.19.3 et
+  24.19.4 : versions de gward-app, revues dans son journal (27 novembre 2026).
+- `@types/react` 19.3.3 : version de gward-app, revue dans son journal (27 novembre 2026). Yarn
+  4.19.0 : version de gward-app, revue dans son journal (11 décembre 2026).
+- Vérifications : `yarn check` passe (lint, typecheck, `yarn dedupe --check`, 27 tests). Non
+  exécutés : build natif et test sur appareil, le code de la bibliothèque ne changeant pas.
 
 ## 8 novembre 2026 — React Native 0.88.1, React 19.3.1 et `@types/estree` 1.0.10
 
